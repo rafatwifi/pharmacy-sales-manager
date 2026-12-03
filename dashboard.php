@@ -73,7 +73,7 @@ $pharmacyNames = array_keys($pharmacyNames);
 sort($pharmacyNames, SORT_STRING);
 
 $productPharmacies = [];
-foreach ($currentSales as $s) {
+foreach ($sales as $s) {
     $id = (string)($s['product_id'] ?? '');
     $name = (string)($s['product'] ?? '');
     $ph = trim((string)($s['pharmacy'] ?? ''));
@@ -311,7 +311,7 @@ body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:radial-gradient(c
 <div class="modal-overlay" id="productModal" onclick="if(event.target===this) closeProductModal()">
     <div class="modal">
         <h3 id="productModalTitle"></h3>
-        <p class="suggest-hint" style="margin:0 0 12px;">الصيدليات التي تم البيع لها</p>
+        <p class="suggest-hint" style="margin:0 0 12px;">كل الصيدليات التي تم البيع لها، بما فيها المبيعات قبل التصفير</p>
         <div id="productModalList"></div>
         <div class="modal-actions">
             <button type="button" class="btn-cancel" onclick="closeProductModal()">إغلاق</button>
